@@ -14,6 +14,7 @@ Exit codes: 0 no findings, 1 findings, 2 usage or read error.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -486,31 +487,255 @@ def audit(root: Path, everything: bool = False, ready: bool = False) -> list[dic
     return findings
 
 
+def verify_local_gate_refs(docs: dict[str, str], record: dict, manual_supplied: bool = False) -> list[dict]:
+    """Resolve local gate names without interpreting commands or changing files."""
+    findings = []
+    gates = record.get("gates") if isinstance(record, dict) else None
+    if (not isinstance(gates, list) or record.get("schema_version") != 1
+            or any(not isinstance(gate, dict) for gate in gates)):
+        raise ValueError("gate record is not a supported ADC gates.json")
+    pointers = list(CURRENT_SLICE.finditer(section(docs.get("ARCHITECTURE.md", ""), "15")))
+    if len(pointers) != 1:
+        return findings
+    active = pointers[0].group(2)
+    for line in section(docs.get(active, ""), "8").splitlines():
+        if not re.match(r"^\|\s*S-\d+\s*\|", line):
+            continue
+        cells = table_cells(line)
+        if len(cells) != 5:
+            continue
+        criterion, *_, name = cells
+        if name.startswith("manual:") and manual_supplied:
+            continue
+        if name.startswith(("manual:", "ci:", "capability:")):
+            # Legacy forms remain valid structurally. A supplied ADC record
+            # does not establish ownership or execution of another check type.
+            reason = "not verified by a local gate record"
+        else:
+            name = name.removeprefix("gate:").strip().strip("`")
+            matches = [gate for gate in gates if gate.get("id") == name]
+            if not matches:
+                reason = "missing from the supplied gate record"
+            elif len(matches) != 1:
+                reason = "ambiguous in the supplied gate record"
+            elif matches[0].get("enabled") is not True:
+                reason = "disabled in the supplied gate record"
+            elif matches[0].get("review_status") != "approved":
+                reason = "not approved in the supplied gate record"
+            else:
+                continue
+        findings.append({"check": "gate-reference", "file": active,
+                         "message": f"{criterion}: {name}: {reason}"})
+    return findings
+
+
+def json_fingerprint(value) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+ADC_GATE_DEFINITION_FIELDS = (
+    "level", "argv", "source", "source_definition_sha256", "confidence", "timeout_seconds",
+    "source_files", "resource_class", "cwd", "include_globs", "exclude_globs", "inherit_env", "env",
+)
+
+
+def check_adc_run(docs: dict[str, str], config: dict, run: dict,
+                  source_commit: str, environment: str, repository_id: str) -> list[dict]:
+    """Read-only interpretation of an explicitly selected run and current source."""
+    if not isinstance(run, dict) or run.get("schema_version") != 1:
+        raise ValueError("unsupported ADC run summary")
+    out = []
+    structurally_ready = not check_readiness(docs)
+    for cells, digest in acceptance_bindings(docs):
+        if cells[4].startswith(("manual:", "ci:", "capability:")):
+            continue
+        gate_id = cells[4].removeprefix("gate:").strip().strip("`")
+        matches = [g for g in config["gates"] if g.get("id") == gate_id]
+        if len(matches) != 1 or matches[0].get("review_status") != "approved" or matches[0].get("enabled") is not True:
+            continue  # reference diagnostics already explain these cases.
+        gate = matches[0]
+        gate_material = {key: gate.get(key) for key in ADC_GATE_DEFINITION_FIELDS}
+        if gate.get("acceptance_evidence") is True:
+            gate_material["acceptance_evidence"] = True
+        expected_gate = json_fingerprint(gate_material)
+        source = run.get("source_identity")
+        outcomes = run.get("outcomes")
+        definitions = run.get("gate_definitions")
+        environments = run.get("environment_identities")
+        attested = run.get("acceptance_attestations")
+        markers = attested.get(gate_id) if isinstance(attested, dict) else None
+        run_id = run.get("run_id")
+        status = "supported"
+        action = "Retain this evidence for human acceptance"
+        if not structurally_ready:
+            status, action = "intent is not structurally ready", "Resolve the readiness findings"
+        elif not isinstance(run_id, str) or not re.fullmatch(r"\d{8}T\d{12}Z-[0-9a-f]{10}", run_id) or run_id == run.get("verified_receipt_run_id"):
+            status, action = "not an execution record", "Select the run summary, not a route"
+        elif run.get("repository_id") != repository_id:
+            status, action = "repository not verified", "Select evidence from this project"
+        elif not isinstance(source, dict) or source.get("git_commit") != source_commit or source.get("worktree_clean") is not True:
+            status, action = "source changed or is not attributable", "Run the reviewed check on the current clean revision"
+        elif run.get("stale") != []:
+            status, action = "stale during execution", "Run again on a stable source"
+        elif not isinstance(outcomes, dict) or outcomes.get(gate_id) != "pass":
+            status, action = "gate did not pass", "Run or repair the reviewed gate"
+        elif gate.get("acceptance_evidence") is not True or not isinstance(definitions, dict) or definitions.get(gate_id) != expected_gate:
+            status, action = "gate definition changed or was not recorded", "Run the reviewed current gate"
+        elif not isinstance(environments, list) or len([e for e in environments if isinstance(e, dict)
+                and e.get("gate_id") == gate_id and e.get("fingerprint") == environment]) != 1:
+            status, action = "run environment not verified", "Select evidence from the intended environment"
+        elif not isinstance(markers, list) or len([m for m in markers if isinstance(m, dict)
+                and m.get("criterion_sha256") == digest and type(m.get("passed_checks")) is int
+                and m["passed_checks"] > 0]) != 1:
+            status, action = "current criterion coverage not verified", "Run the check with a positive marker for this criterion"
+        out.append({"criterion": cells[0], "criterion_sha256": digest, "gate": gate_id,
+                    "status": status, "next_action": action, "run_id": run_id})
+    return out
+
+
+def acceptance_bindings(docs: dict[str, str]):
+    active = list(CURRENT_SLICE.finditer(section(docs.get("ARCHITECTURE.md", ""), "15")))
+    if len(active) != 1:
+        return
+    name = active[0].group(2)
+    reqs = section(docs.get("ENGINEERING.md", ""), "4.1")
+    for line in section(docs.get(name, ""), "8").splitlines():
+        if not re.match(r"^\|\s*S-\d+\s*\|", line):
+            continue
+        cells = table_cells(line)
+        if len(cells) != 5:
+            continue
+        refs = set(re.findall(r"\bR-\d+\b", cells[1]))
+        rows = [table_cells(row) for row in reqs.splitlines()
+                if any(re.match(r"^\|\s*" + ref + r"\s*\|", row) for ref in refs)]
+        yield cells, json_fingerprint({"brief": name, "criterion": cells, "requirements": rows})
+
+
+def check_manual_records(docs: dict[str, str], record: dict, source_commit: str,
+                         repository_id: str) -> list[dict]:
+    """Record human-observed evidence; do not equate it to automated execution."""
+    rows = record.get("results") if isinstance(record, dict) else None
+    if not isinstance(rows, list) or record.get("schema_version") != 1:
+        raise ValueError("unsupported manual result record")
+    valid_intent = not check_readiness(docs)
+    out = []
+    for cells, digest in acceptance_bindings(docs):
+        if not cells[4].startswith("manual:"):
+            continue
+        matches = [entry for entry in rows if isinstance(entry, dict) and entry.get("criterion") == cells[0]]
+        result = matches[0] if len(matches) == 1 else {}
+        status = "manual result missing, ambiguous or not attributable"
+        action = "Supply one observed result for this criterion, project and revision"
+        if not valid_intent:
+            status, action = "intent is not structurally ready", "Resolve the readiness findings"
+        elif (record.get("repository_id") == repository_id and record.get("source_commit") == source_commit
+              and result.get("criterion_sha256") == digest
+              and all(isinstance(result.get(k), str) and result[k].strip()
+                      for k in ("steps", "observed", "recorded_by", "result_location"))):
+            if result.get("outcome") == "pass":
+                status, action = "manual result recorded", "Review the recorded observation before accepting"
+            else:
+                status, action = "manual result did not pass", "Review the observation and rerun the manual steps"
+        out.append({"criterion": cells[0], "criterion_sha256": digest, "gate": "manual",
+                    "status": status, "next_action": action,
+                    "result_location": result.get("result_location")})
+    return out
+
+
+def unverified_criteria(docs: dict[str, str], evidence: list[dict]) -> list[dict]:
+    """An evidence-mode success must account for every acceptance row."""
+    covered = {row["criterion"] for row in evidence}
+    omitted = []
+    for cells, digest in acceptance_bindings(docs):
+        if cells[0] in covered:
+            continue
+        omitted.append({"criterion": cells[0], "criterion_sha256": digest, "gate": cells[4],
+                        "status": "no verified result in the selected records",
+                        "next_action": "Provide an exact reviewed result for this criterion",
+                        "evidence_record": None})
+    return omitted
+
+
+def read_gate_record(path: Path) -> dict:
+    """Read one bounded regular file chosen by the caller, never by a brief."""
+    path = path.absolute()
+    if ".." in path.parts or any(item.is_symlink() for item in (path, *path.parents)):
+        raise ValueError("gate record path must not traverse or use symlinks")
+    if not path.is_file():
+        raise ValueError("gate record must be a regular file")
+    with path.open("rb") as stream:
+        content = stream.read(1_048_577)
+    if len(content) > 1_048_576:
+        raise ValueError("gate record exceeds 1 MiB")
+    return json.loads(content.decode("utf-8"))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Mechanical audit for Scaffold Kit documents.")
     parser.add_argument("--docs", default="docs", help="directory holding ARCHITECTURE.md, ENGINEERING.md, DECISION-LOG.md and SLICE-*.md")
     parser.add_argument("--json", action="store_true", help="print findings as JSON")
     parser.add_argument("--all", action="store_true", help="audit every Markdown file in the directory, not only the kit's documents")
     parser.add_argument("--ready", action="store_true", help="require companions, one active slice and acceptance/check bindings; does not grant approval")
+    parser.add_argument("--gate-record", type=Path, help="optional explicit ADC gates.json to check local references; does not verify execution")
+    parser.add_argument("--run-record", type=Path, help="optional ADC summary.json selected by the caller")
+    parser.add_argument("--source-commit", help="trusted current clean Git commit, obtained independently")
+    parser.add_argument("--environment-fingerprint", help="trusted ADC fingerprint for the intended gate environment")
+    parser.add_argument("--repo-binding", type=Path, help="trusted current ADC repo-binding.json")
+    parser.add_argument("--manual-record", type=Path, help="optional trusted human-observed manual result")
     args = parser.parse_args(argv)
+    if args.run_record and (not args.gate_record or not re.fullmatch(
+            r"sha256:[0-9a-f]{20}", args.environment_fingerprint or "")):
+        parser.error("ADC run checking requires a gate record and environment fingerprint")
+    if (args.run_record or args.manual_record) and (
+            not args.repo_binding or not re.fullmatch(
+                r"(?:[0-9a-f]{40}|[0-9a-f]{64})", args.source_commit or "")):
+        parser.error("evidence checking requires a repository binding and full source commit")
+    if (args.gate_record or args.manual_record) and not args.ready:
+        parser.error("reference and evidence checking require --ready")
     root = Path(args.docs)
     if not root.is_dir():
         print(f"not a directory: {root}", file=sys.stderr)
         return 2
+    evidence = None
     try:
         audited = sorted(read_docs(root, args.all))
         findings = audit(root, args.all, args.ready)
-    except (OSError, UnicodeError) as error:
+        docs = read_docs(root, args.all) if args.gate_record or args.manual_record else None
+        if args.gate_record:
+            gates = read_gate_record(args.gate_record)
+            findings.extend(verify_local_gate_refs(docs, gates, bool(args.manual_record)))
+        if args.run_record or args.manual_record:
+            binding = read_gate_record(args.repo_binding)
+            repository_id = binding.get("repository_id") if isinstance(binding, dict) else None
+            if not isinstance(repository_id, str) or not re.fullmatch(r"adc-repo-[0-9a-f]{32}", repository_id):
+                raise ValueError("invalid ADC repository binding")
+            evidence = []
+            if args.run_record:
+                rows = check_adc_run(docs, gates, read_gate_record(args.run_record),
+                                     args.source_commit, args.environment_fingerprint, repository_id)
+                evidence.extend(dict(row, evidence_record=str(args.run_record)) for row in rows)
+            if args.manual_record:
+                rows = check_manual_records(docs, read_gate_record(args.manual_record),
+                                            args.source_commit, repository_id)
+                evidence.extend(dict(row, evidence_record=str(args.manual_record)) for row in rows)
+            evidence.extend(unverified_criteria(docs, evidence))
+    except (OSError, ValueError) as error:
         print(f"cannot read documents: {error}", file=sys.stderr)
         return 2
     if args.json:
-        print(json.dumps({"docs": audited, "mode": "ready" if args.ready else "partial", "findings": findings}, indent=2))
+        payload = {"docs": audited, "mode": "ready" if args.ready else "partial", "findings": findings}
+        if evidence is not None:
+            payload["evidence"] = evidence
+        print(json.dumps(payload, indent=2))
     else:
         for finding in findings:
             where = f"{finding['file']}:{finding['line']}" if "line" in finding else finding["file"]
             print(f"{finding['check']}: {where}: {finding['message']}")
+        for row in evidence or ():
+            locator = f" [{row['evidence_record']}]" if row["evidence_record"] else ""
+            print(f"{row['criterion']}: {row['status']}; {row['next_action']}{locator}")
         print(f"{len(findings)} finding(s) across {len(audited)} document(s)")
-    return 1 if findings else 0
+    return 1 if findings or any(row["status"] not in ("supported", "manual result recorded") for row in evidence or ()) else 0
 
 
 if __name__ == "__main__":
