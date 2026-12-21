@@ -36,6 +36,16 @@ to reopen only this criterion, not to revise the requirement silently. Writing
 a report into the existing ignored run store need not change the source; edits
 to tracked planning documents still require evidence for their new revision.
 
+When two criteria share a gate, each needs its own positive result. If one
+scenario was skipped, keep its row pending even if the command succeeded.
+Link the receipt by S-ID outside the checked cells so the link itself does
+not rewrite the criterion. The auditor requires one environment per gate,
+one unambiguous marker per checked digest and no more than 64 markers per
+gate. Each count must be an integer from 1 to 999999. A missing or conflicting
+result for one criterion leaves an independently supported peer intact.
+Older ADC runs sampled log excerpts. Rerun a gate with the full-log reader
+if an omitted marker could change the decision.
+
 A separate `--manual-record` is optional. Supply it with `--repo-binding` and
 `--source-commit` under `--ready`; no gate or run record is needed for this
 case. A version-1 object has a matching `repository_id`, `source_commit` and

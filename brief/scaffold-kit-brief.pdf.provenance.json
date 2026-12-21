@@ -21,7 +21,7 @@
     "README.md": "af27b4cf0b845650261fe7eb94150ca6c3565f4bf5439ca2f7ee3416f918b732",
     "skills/scaffold-kit/SKILL.md": "c33c17ec604b3165c2df02ccb4864729f857721f0316a5b9cf69daa5029a76b5",
     "skills/scaffold-kit/references/conductor.md": "eec1a6299923bcda3da09e6af7200b8038ed490817d34fb841a362b87d6b2bf9",
-    "skills/scaffold-kit/references/working-with-anti-dark-code.md": "c4b2b088990a16eadd049af4c6d5d75e5dba09f6ed84108c4d2c0c70724a57a0",
+    "skills/scaffold-kit/references/working-with-anti-dark-code.md": "64cde1c23d331b85e398accd45004b742fe353f639c7d1ccf11e124c1ad5c45a",
     "skills/scaffold-kit/assets/templates/DECISION-LOG.md": "7e5637519436e1f7e7b1cc99635b8c4bf3a2bb01af06240ddf80eafedd66331e",
     "skills/scaffold-kit/assets/templates/SLICE-BRIEF.md": "0a82b7c2e726ffeaf9084fe67e7be2ab0f062e02671fb85157c4f2a86ec2e5f9",
     "evals/scaffold-v1/evidence-2026-10-14-prerelease.json": "98d453b7f79a6f179a8b50873406ec52a60673f9e61e42e82bfa0883c2e9c61e"
@@ -65,6 +65,16 @@
       "date": "2026-10-22",
       "scope": "Stable publication/catalog wording in README only; existing brief facts, layout and safeguard text remain consistent.",
       "method": "Reviewed README promotion diff against unchanged brief body; existing PDF/source/renderer bytes retained."
+    },
+    {
+      "date": "2026-12-21",
+      "scope": "Per-criterion verification and recheck guidance for existing projects.",
+      "changed_source": {
+        "path": "skills/scaffold-kit/references/working-with-anti-dark-code.md",
+        "previous_sha256": "c4b2b088990a16eadd049af4c6d5d75e5dba09f6ed84108c4d2c0c70724a57a0",
+        "checked_sha256": "64cde1c23d331b85e398accd45004b742fe353f639c7d1ccf11e124c1ad5c45a"
+      },
+      "method": "Compared the interoperability change with the brief's checks, pending results, approval and evidence ownership sections. Verified unchanged HTML, PDF and renderer hashes. No new render or participant trial."
     }
   ],
   "prior_render_validation": {

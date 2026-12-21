@@ -142,7 +142,7 @@ class KitAuditTests(unittest.TestCase):
             else:
                 self.assertEqual(actual, [])
 
-    def test_acceptance_requires_current_attributed_positive_run_evidence(self):
+    def adc_run_fixture(self):
         docs = ready_docs()
         docs["SLICE-001-demo.md"] = CLEAN_SLICE.replace(
             "manual: record stdout in the slice evidence", "gate: reading-list")
@@ -150,8 +150,10 @@ class KitAuditTests(unittest.TestCase):
                 "acceptance_evidence": True}
         config = {"schema_version": 1, "gates": [gate]}
         revision, environment, repo = "a" * 40, "sha256:" + "b" * 20, "adc-repo-" + "c" * 32
-        check = lambda record, files=docs: kit_audit.check_adc_run(
-            files, config, record, revision, environment, repo)[0]
+
+        def check(record, files=docs):
+            return kit_audit.check_adc_run(files, config, record, revision, environment, repo)[0]
+
         execution = {"schema_version": 1, "run_id": "20261220T204604772254Z-d2dcefb2d6",
                      "verified_receipt_run_id": "route", "repository_id": repo,
                      "source_identity": {"git_commit": revision, "worktree_clean": True},
@@ -160,9 +162,13 @@ class KitAuditTests(unittest.TestCase):
         identity = {key: gate.get(key) for key in kit_audit.ADC_GATE_DEFINITION_FIELDS}
         identity["acceptance_evidence"] = True
         execution["gate_definitions"] = {"reading-list": kit_audit.json_fingerprint(identity)}
-        criterion = check(execution)["criterion_sha256"]
+        _, criterion = next(kit_audit.acceptance_bindings(docs))
         execution["acceptance_attestations"] = {
             "reading-list": [{"criterion_sha256": criterion, "passed_checks": 1}]}
+        return docs, execution, check
+
+    def test_acceptance_requires_current_attributed_positive_run_evidence(self):
+        docs, execution, check = self.adc_run_fixture()
         self.assertEqual(check(execution)["status"], "supported")
         for changes, status in (
             ({"run_id": "route"}, "not an execution record"),
@@ -173,8 +179,7 @@ class KitAuditTests(unittest.TestCase):
             ({"outcomes": {"reading-list": "fail"}}, "gate did not pass"),
             ({"gate_definitions": {}}, "gate definition changed or was not recorded"),
             ({"environment_identities": []}, "run environment not verified"),
-            ({"acceptance_attestations": {"reading-list": [
-                {"criterion_sha256": criterion, "passed_checks": 0}]}},
+            ({"acceptance_attestations": {"reading-list": []}},
              "current criterion coverage not verified"),
         ):
             self.assertEqual(check(dict(execution, **changes))["status"], status)
@@ -190,6 +195,53 @@ class KitAuditTests(unittest.TestCase):
         changed["ENGINEERING.md"] = docs["ENGINEERING.md"].replace(
             "### 4.2 Assumed requirements", "| R-001 | Duplicate requirement | Other |\n\n### 4.2 Assumed requirements")
         self.assertEqual(check(execution, changed)["status"], "intent is not structurally ready")
+
+    def test_adc_requires_one_marker_per_criterion_with_a_bounded_count(self):
+        _, execution, check = self.adc_run_fixture()
+        markers = execution["acceptance_attestations"]["reading-list"]
+        valid = markers[0]
+        invalid = [{"criterion_sha256": valid["criterion_sha256"]}]
+        invalid.extend(dict(valid, passed_checks=n) for n in (0, True, 1.0, 1_000_000))
+        for second in [valid, *invalid]:
+            for entries in ([valid, second], [second, valid]):
+                with self.subTest(entries=entries):
+                    markers[:] = entries
+                    self.assertEqual(check(execution)["status"], "current criterion coverage not verified")
+        for entry in invalid:
+            with self.subTest(entry=entry):
+                markers[:] = [entry]
+                self.assertEqual(check(execution)["status"], "current criterion coverage not verified")
+        markers[:] = [dict(valid, criterion_sha256="d" * 64), dict(valid, passed_checks=999_999)]
+        self.assertEqual(check(execution)["status"], "supported")
+
+    def test_adc_marker_identity_and_batch_limit_match_producer(self):
+        _, execution, check = self.adc_run_fixture()
+        markers = execution["acceptance_attestations"]["reading-list"]
+        valid = markers[0]
+        alias = dict(valid, criterion_sha256=valid["criterion_sha256"].upper())
+        for entries in ([alias], [valid, alias], [dict(alias, passed_checks=0), valid]):
+            with self.subTest(entries=entries):
+                markers[:] = entries
+                self.assertEqual(check(execution)["status"], "current criterion coverage not verified")
+        markers[:] = [valid] + [dict(valid, criterion_sha256=f"{i:064x}") for i in range(63)]
+        self.assertEqual(check(execution)["status"], "supported")
+        markers.append(dict(valid, criterion_sha256="f" * 64))
+        self.assertEqual(check(execution)["status"], "current criterion coverage not verified")
+
+    def test_adc_requires_one_environment_per_gate(self):
+        _, execution, check = self.adc_run_fixture()
+        environments = execution["environment_identities"]
+        valid = environments[0]
+        other = dict(valid, fingerprint="sha256:" + "d" * 20)
+        for second in (other, {"gate_id": valid["gate_id"]}):
+            for entries in ([second], [valid, second], [second, valid]):
+                with self.subTest(entries=entries):
+                    environments[:] = entries
+                    self.assertEqual(check(execution)["status"], "run environment not verified")
+        environments[:] = [valid, valid]
+        self.assertEqual(check(execution)["status"], "run environment not verified")
+        environments[:] = [dict(other, gate_id="other-gate"), valid]
+        self.assertEqual(check(execution)["status"], "supported")
 
     def test_explicit_manual_result_stays_separate_from_execution(self):
         docs = ready_docs()

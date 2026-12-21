@@ -539,6 +539,18 @@ ADC_GATE_DEFINITION_FIELDS = (
 )
 
 
+def _criterion_passed(markers, digest: str) -> bool:
+    """Mirror ADC's bounded marker format. Count conflicts before checking validity."""
+    if not isinstance(markers, list) or len(markers) > 64:
+        return False
+    matches = [m for m in markers if isinstance(m, dict)
+               and isinstance(m.get("criterion_sha256"), str) and m["criterion_sha256"].lower() == digest]
+    if len(matches) != 1 or matches[0]["criterion_sha256"] != digest:
+        return False
+    count = matches[0].get("passed_checks")
+    return type(count) is int and 1 <= count <= 999_999
+
+
 def check_adc_run(docs: dict[str, str], config: dict, run: dict,
                   source_commit: str, environment: str, repository_id: str) -> list[dict]:
     """Read-only interpretation of an explicitly selected run and current source."""
@@ -562,6 +574,9 @@ def check_adc_run(docs: dict[str, str], config: dict, run: dict,
         outcomes = run.get("outcomes")
         definitions = run.get("gate_definitions")
         environments = run.get("environment_identities")
+        # A matching fingerprint cannot cancel a conflicting observation for the same gate.
+        fingerprints = [e.get("fingerprint") for e in environments
+                        if isinstance(e, dict) and e.get("gate_id") == gate_id] if isinstance(environments, list) else []
         attested = run.get("acceptance_attestations")
         markers = attested.get(gate_id) if isinstance(attested, dict) else None
         run_id = run.get("run_id")
@@ -581,13 +596,10 @@ def check_adc_run(docs: dict[str, str], config: dict, run: dict,
             status, action = "gate did not pass", "Run or repair the reviewed gate"
         elif gate.get("acceptance_evidence") is not True or not isinstance(definitions, dict) or definitions.get(gate_id) != expected_gate:
             status, action = "gate definition changed or was not recorded", "Run the reviewed current gate"
-        elif not isinstance(environments, list) or len([e for e in environments if isinstance(e, dict)
-                and e.get("gate_id") == gate_id and e.get("fingerprint") == environment]) != 1:
+        elif fingerprints != [environment]:
             status, action = "run environment not verified", "Select evidence from the intended environment"
-        elif not isinstance(markers, list) or len([m for m in markers if isinstance(m, dict)
-                and m.get("criterion_sha256") == digest and type(m.get("passed_checks")) is int
-                and m["passed_checks"] > 0]) != 1:
-            status, action = "current criterion coverage not verified", "Run the check with a positive marker for this criterion"
+        elif not _criterion_passed(markers, digest):
+            status, action = "current criterion coverage not verified", "Require one positive marker per criterion and at most 64 per gate"
         out.append({"criterion": cells[0], "criterion_sha256": digest, "gate": gate_id,
                     "status": status, "next_action": action, "run_id": run_id})
     return out
