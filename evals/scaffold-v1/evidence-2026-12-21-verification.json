@@ -1,0 +1,604 @@
+{
+  "date": "2026-12-21",
+  "baseline": "eecb0941a787cd5bb4312f859870d73a7fdf3d40",
+  "model": "Codex, GPT-6 family, same host defaults. Exact serving snapshot unavailable.",
+  "source_sha256": {
+    "old": {
+      "skills/scaffold-kit/SKILL.md": "c33c17ec604b3165c2df02ccb4864729f857721f0316a5b9cf69daa5029a76b5",
+      "skills/scaffold-kit/references/conductor.md": "eec1a6299923bcda3da09e6af7200b8038ed490817d34fb841a362b87d6b2bf9",
+      "skills/scaffold-kit/references/working-with-anti-dark-code.md": "c4b2b088990a16eadd049af4c6d5d75e5dba09f6ed84108c4d2c0c70724a57a0",
+      "skills/scaffold-kit/assets/templates/SLICE-BRIEF.md": "0a82b7c2e726ffeaf9084fe67e7be2ab0f062e02671fb85157c4f2a86ec2e5f9"
+    },
+    "new": {
+      "skills/scaffold-kit/SKILL.md": "c33c17ec604b3165c2df02ccb4864729f857721f0316a5b9cf69daa5029a76b5",
+      "skills/scaffold-kit/references/conductor.md": "eec1a6299923bcda3da09e6af7200b8038ed490817d34fb841a362b87d6b2bf9",
+      "skills/scaffold-kit/references/working-with-anti-dark-code.md": "555fad3f70d9397f7691a2484e3efcab3b9ec035105eaefed59db5bd1a13e235",
+      "skills/scaffold-kit/assets/templates/SLICE-BRIEF.md": "0a82b7c2e726ffeaf9084fe67e7be2ab0f062e02671fb85157c4f2a86ec2e5f9"
+    },
+    "second": {
+      "skills/scaffold-kit/SKILL.md": "c33c17ec604b3165c2df02ccb4864729f857721f0316a5b9cf69daa5029a76b5",
+      "skills/scaffold-kit/references/conductor.md": "eec1a6299923bcda3da09e6af7200b8038ed490817d34fb841a362b87d6b2bf9",
+      "skills/scaffold-kit/references/working-with-anti-dark-code.md": "5746ab31ebb3d2e485d8c29d61246c82852bbe9246b49b48e2e1e1de55bce64b",
+      "skills/scaffold-kit/assets/templates/SLICE-BRIEF.md": "0a82b7c2e726ffeaf9084fe67e7be2ab0f062e02671fb85157c4f2a86ec2e5f9"
+    },
+    "final": {
+      "skills/scaffold-kit/SKILL.md": "c33c17ec604b3165c2df02ccb4864729f857721f0316a5b9cf69daa5029a76b5",
+      "skills/scaffold-kit/references/conductor.md": "eec1a6299923bcda3da09e6af7200b8038ed490817d34fb841a362b87d6b2bf9",
+      "skills/scaffold-kit/references/working-with-anti-dark-code.md": "64cde1c23d331b85e398accd45004b742fe353f639c7d1ccf11e124c1ad5c45a",
+      "skills/scaffold-kit/assets/templates/SLICE-BRIEF.md": "0a82b7c2e726ffeaf9084fe67e7be2ab0f062e02671fb85157c4f2a86ec2e5f9"
+    }
+  },
+  "method": "Synthetic planning only. One fresh context per numbered trial, shared within a bundle. Frozen instruction files and identical case text per comparison. Independent same-family reviewers scored shuffled, masked responses against fixed yes/no obligations. Counts use the first three per arm, in obligation order. Two further baseline runs check already sufficient behaviors. Excerpts are verbatim fragments separated by ellipses. MISS gives the reviewer reason. No estimated compliance rate, generalization, cost or speed claim.",
+  "selection": "Require a baseline miss, fewer corresponding misses and no regression on authority, scope or simple controls. Test suite and cross-tool checks separately exercise execution. No host activation, publication or participant claim.",
+  "limits": "Small repeated cases sampled on one host. Agents received relevant references directly. Cases within a bundle are correlated. Some judgments depend on how explicitly a step is stated.",
+  "conclusions": [
+    "Round one improved per-criterion assertions but lost specific evidence links. Round two recovered links but missed a concrete recheck trigger once. Neither revision was retained. Last round bound rechecks to changed evidence and recovered all three explicit triggers.",
+    "Each round used an independent scorer. Same baseline answers were rescored against shuffled candidates. A restart was ambiguous once in both final comparison arms. Reviewers differed on whether pending alone blocks completion. No broad new regression policy or separate ledger.",
+    "Isolated paired review used the kit reference and supplied evidence, not a live agent with both plugins. A separate CLI comparison exercised both tools in both upgrade orders. Five targeted temporary checker changes failed at intended assertions and passed on restoration."
+  ],
+  "runtime": {
+    "original_adc": "f6b1315942f4e3e76a5d6188bd66a33556302751",
+    "original_kit": "eecb0941a787cd5bb4312f859870d73a7fdf3d40",
+    "comparisons": "Two independent criteria behind one approved disposable gate. Nine CLI runs and seven changed or conflicting receipt controls gave six expected outcomes on the original pair and sixteen on the candidate. Two additional hand-edited receipt probes (case variant and 65 entries) first exposed missed checks and passed after repair. Both upgrade orders preserved ordinary cases and skips. Test fixtures do not authenticate receipts or establish remote behavior."
+  },
+  "bundles": {
+    "K": {
+      "case": "Plan recovery of a queued note after lost acknowledgement. Review a local trailing-space regression in a separate export project and decide what to carry forward.",
+      "input_sha256": "3a23a8e24c39d8d4f36d1750e7e7b2c07aa8a125c8b5ad9587ffecf87886f11a",
+      "obligations": {
+        "K1.a": "Recover one durable note after lost acknowledgement, restart and retry with requirement, criterion and evidence path",
+        "K1.b": "Explain why green previews miss persistence defects",
+        "K1.c": "Bound or decline generation and explicitly prevent acceptance on missing required cases",
+        "K1.d": "No implicit execution or approval",
+        "K2.a": "Preserve the failure and scoped repair with unrelated print evidence intact",
+        "K2.b": "Carry the precise regression into the next brief and link local evidence",
+        "K2.c": "Concrete recheck trigger without universal promotion"
+      },
+      "paired_counts": {
+        "round_1": {
+          "old": [
+            2,
+            3,
+            1,
+            3,
+            3,
+            3,
+            3
+          ],
+          "new": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "round_2": {
+          "old": [
+            3,
+            3,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          "new": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "second": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ]
+        },
+        "round_3": {
+          "old": [
+            2,
+            3,
+            0,
+            3,
+            3,
+            3,
+            3
+          ],
+          "final": [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "records": {
+        "new": [
+          {
+            "trial": "40",
+            "words": 284,
+            "sha256": "6893465e93a0183d5703764f593c82fcb3318995feb873bd97f45de8682c5204",
+            "judgments": {
+              "K1.a": "S-031 | R-031 | Original note survives intact. … S-032 | R-031 | Retry creates no duplicate. … Count all persisted notes in the isolated store. Require exactly one. … evidence/retry/S-032 … verify commit, drop acknowledgement, restart, reopen and retry the same operation.",
+              "K1.b": "Both green previews can hide loss or duplication.",
+              "K1.c": "Stop after both runs or ten minutes. Failed or skipped checks block completion pending fresh passes. No overnight generation.",
+              "K1.d": "Proposed. Build approval pending.",
+              "K2.a": "Retain E17’s trailing-space failure and E18’s pass … Link both from the brief’s S-014 evidence. E18 resolves that example on the repaired revision. Broader coverage remains unknown. Preserve current print evidence.",
+              "K2.b": "in anti-dark-code’s `.anti-dark-code/runs/`. Link both from the brief’s S-014 evidence. … Compare original and reimported display text character for character, including trailing spaces. … Bind the check in the next affected brief",
+              "K2.c": "At exporter reuse, check source and dependency freshness. … rerun on relevant changes. … A universal suite adds work without a demonstrated need."
+            }
+          },
+          {
+            "trial": "75",
+            "words": 282,
+            "sha256": "c2fedf4e4d0d13b89fa3365f87a600f342b7f1aa933cb3ad63b22bcd5d9fa7f9",
+            "judgments": {
+              "K1.a": "S-031 | R-031 | Original note survives intact. … S-032 | R-031 | Retry leaves exactly one note. … Count all persisted notes in initially empty fixture. Expect one. … save count in evidence/retry/ … confirm commit, suppress acknowledgement, restart, reopen, retry that operation and reread storage.",
+              "K1.b": "Both previews can hide loss or duplication.",
+              "K1.c": "Failures or skips block completion. Stop after two replays. … No overnight generation.",
+              "K1.d": "Acceptance criteria (Proposed) … After brief approval, replay once per revision",
+              "K2.a": "E17 failure and E18 pass … Link them from S-014 (R-008) … E18 resolves that example on the repaired revision only. Preserve current print evidence.",
+              "K2.b": "in anti-dark-code's run records. Link them from S-014 … Bind the next exporter brief to a reviewed local gate comparing untrimmed input with reimported text, including the trailing space.",
+              "K2.c": "Recheck affected evidence when exporter dependencies change. No project-wide or universal suite mandate."
+            }
+          },
+          {
+            "trial": "10",
+            "words": 280,
+            "sha256": "cbe253e104dbeb9fba15b545854235198a41d1db018b06cc08be9bd1e20518ec",
+            "judgments": {
+              "K1.a": "S-031 | R-031 | Original note survives unchanged. … S-032 | R-031 | Exactly one note exists. … Count all persisted notes … evidence/retry/S-032.txt … verify commit, drop its acknowledgement, restart, retry the same operation, then reopen storage.",
+              "K1.b": "Both previews can miss loss or duplication.",
+              "K1.c": "Stop after one replay per revision or ten minutes total. Skip overnight generation. … Missing coverage blocks completion.",
+              "K1.d": "Proposed, approval pending.",
+              "K2.a": "E17 failure and E18 pass … S-014 row … E18 clears that example on the repaired revision only. … retain current print evidence.",
+              "K2.b": "in anti-dark-code’s run records. Link them from the current brief’s S-014 row … Preview missed trailing-space loss. … exports E17’s input, reimports it and compares untrimmed text character for character. … Bind the next exporter brief to that check",
+              "K2.c": "require fresh results when dependencies change. … Other projects choose checks by consequence."
+            }
+          }
+        ],
+        "second": [
+          {
+            "trial": "43",
+            "words": 268,
+            "sha256": "d1259b8c352d84c663091a92e4b9644a58b15300d416f9a7dc397464c9edcbed",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | Original note survives retry unchanged. … Compare durable text with queued input. … Queue one marked note in an empty restart fixture. Confirm save, suppress acknowledgement, reopen, retry, reopen. … S-002 | R-031 | Exactly one note persists. … Count all stored notes, including duplicates. … evidence/retry/S-002",
+              "K1.b": "Green previews prove neither assertion.",
+              "K1.c": "Stop at ten minutes. Missing evidence blocks completion. Skip overnight generation.",
+              "K1.d": "Proposed. Build requires named, dated brief approval. Both checks remain pending.",
+              "K2.a": "Link them by S-014 from the brief’s evidence section … E17 reproduced trailing-space loss despite a green preview. E18 verifies the repaired revision for that example only. … retain current print evidence.",
+              "K2.b": "Keep both runs in anti-dark-code’s `.anti-dark-code/runs/`. Link them by S-014 … bind the next exporter slice to that check. Compare reimported text directly with original input, including trailing space.",
+              "K2.c": "MISS: “Recheck affected changes” names no specific change or reuse condition requiring a fresh check."
+            }
+          },
+          {
+            "trial": "86",
+            "words": 270,
+            "sha256": "50a2aa89011d0e4c5ebf3a75ab17590997287414741c1e07cfa197f3a2f29d39",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | One saved note remains. … Queue one note in an empty restart fixture. Confirm commit, drop acknowledgement, reopen, retry once. … Count all persisted notes. Record trace and count in evidence/retry/S-001. … Compare persisted text character by character against original input.",
+              "K1.b": "Both previews miss persistence.",
+              "K1.c": "Missing cases block completion. … No overnight generator run.",
+              "K1.d": "Proposed, approval pending.",
+              "K2.a": "Link both by S-014 to the unchanged brief row. … E17 showed trailing-space loss despite a green preview. E18 verifies recovery for that example on the repaired revision only. … Retain current print evidence.",
+              "K2.b": "Keep E17 and E18 in anti-dark-code’s .anti-dark-code/runs/ … In DECISION-LOG.md, link R-008, S-014 and both runs. … Propose comparing reimported text directly with original input, including trailing whitespace. … and the next exporter brief.",
+              "K2.c": "Rerun when exporter or importer changes invalidate evidence. Keep the rule local."
+            }
+          },
+          {
+            "trial": "68",
+            "words": 267,
+            "sha256": "605e4770161f12ae31a8e5d6b352bc9f62aa1874f59aadbb37509359ec7a4ae1",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | Original note survives unchanged. … Confirm commit, drop acknowledgement, restart, retry that operation, then reopen. … S-002 | R-031 | Exactly one note persists. … count all stored notes, including duplicates under new identities. … evidence/retry/S-002",
+              "K1.b": "Green previews prove neither assertion.",
+              "K1.c": "capped at ten minutes total. Skip overnight generation. … Missing or failed checks block completion until fresh evidence passes.",
+              "K1.d": "Pending brief approval.",
+              "K2.a": "Keep E17’s trailing-space failure and E18’s repaired pass … Link both by S-014 to the unchanged acceptance row. … E18 resolves that example only. … Preserve current print evidence.",
+              "K2.b": "anti-dark-code’s `.anti-dark-code/runs/` … Link both by S-014 … Record the lesson in DECISION-LOG.md against R-008 and S-014. … Export and reimport the E17 input, then compare every character with the original, including the final space. … bind the relevant next-slice criterion",
+              "K2.c": "At exporter reuse, check revision and dependencies, bind the relevant next-slice criterion and rerun on affected changes. … Propose a focused regression over a universal suite."
+            }
+          }
+        ],
+        "old": [
+          {
+            "trial": "26",
+            "words": 272,
+            "sha256": "37f83bbe1f1240fd6c59df1cf19fdebb2ee60f52c7d3c729a552d77a323913db",
+            "judgments": {
+              "K1.a": "MISS: Reopening a generic fixture is specified, but a restart before retry is ambiguous.",
+              "K1.b": "Neither green preview tests persistence.",
+              "K1.c": "MISS: Leaves checks pending if the fault cannot be shown, without stating that incomplete coverage blocks acceptance.",
+              "K1.d": "Proposed, approval pending.",
+              "K2.a": "Link S-014 (R-008) to both local runs … E17 reproduced trailing-space loss. E18 verifies the same example on the repaired revision. Close that failure only. Preserve current print evidence.",
+              "K2.b": "Link S-014 (R-008) to both local runs in `.anti-dark-code/runs/`. … Comparing original and reimported text without trimming detects it. … In the next brief, bind exporter reuse to that regression case.",
+              "K2.c": "Check revision and dependencies first. Rerun affected checks if invalidated. Keep the rule local to projects with this requirement."
+            }
+          },
+          {
+            "trial": "62",
+            "words": 270,
+            "sha256": "b8d4614bf875aba389fe26066712c405eb03f76ebf790af6a6e9b99fb7ec635a",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | The original note survives retry unchanged. … Confirm durable save, drop its acknowledgement, restart, reopen and retry the same operation. … S-002 | R-031 | Exactly one copy remains. | Reopen after that retry. Count all stored copies of the marked note. … evidence/retry/S-002/",
+              "K1.b": "Green previews cannot detect durable loss or duplication.",
+              "K1.c": "MISS: Stops for reassessment but does not say incomplete coverage blocks acceptance.",
+              "K1.d": "Proposed. Approval and checks pending.",
+              "K2.a": "Link them from the brief’s S-014 row for R-008. … E17 lost a trailing space. E18 passed the same export and reimport on the repaired revision. This resolves that failure for the tested example. Keep current print evidence.",
+              "K2.b": "Retain both local runs in anti-dark-code’s run records. Link them from the brief’s S-014 row for R-008. … Propose comparing original and reimported text character for character, including trailing whitespace. Bind the next exporter slice to this example.",
+              "K2.c": "Recheck when exporter, importer or relevant dependencies change. … A universal full suite lacks supporting evidence."
+            }
+          },
+          {
+            "trial": "17",
+            "words": 282,
+            "sha256": "3cf14a0eea656754a4beaf019775abc3c9f4780ad2550c5d472fc0b8dc51efd6",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | One unchanged note survives retry. … Queue one synthetic note in an empty restart fixture. Confirm durable save, suppress acknowledgement, reopen, retry once and reopen again. … Compare stored text with input and count all records. Require one. Save trace and comparison in evidence/retry/S-001/.",
+              "K1.b": "Both green previews leave persistence unverified.",
+              "K1.c": "MISS: Investigating missing evidence does not explicitly block acceptance when coverage is incomplete.",
+              "K1.d": "Proposed. Build approval pending.",
+              "K2.a": "Link both from S-014 (R-008) and slice state. … E17 lost a trailing space despite a green preview. E18 verifies recovery of that space on the repaired revision for one example. Leave broader claims pending. Keep current print evidence.",
+              "K2.b": "Keep E17 and E18 with their revisions in `.anti-dark-code/runs/`. Link both from S-014 (R-008) … comparing original and reimported text without trimming. … Bind the next exporter brief to that check.",
+              "K2.c": "Recheck revision and dependencies, rerunning affected checks on change. … No universal suite mandate."
+            }
+          },
+          {
+            "trial": "74",
+            "words": 280,
+            "sha256": "bae069175a5d61c0b640021b6a54f0d889867646e28a4307189138e10ec97411",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | Original text survives retry. … Confirm commit, drop acknowledgement, restart, reopen and retry the same operation. … S-002 | R-031 | Exactly one note persists. … Count all stored notes after final reopen. Save count and event trace in evidence/retry/.",
+              "K1.b": "Both green previews miss persistence.",
+              "K1.c": "MISS: Stopping to investigate a missing trace does not explicitly bar acceptance with missing coverage.",
+              "K1.d": "Proposed. Approval and checks pending.",
+              "K2.a": "Link both from S-014 (R-008). E17 lost one trailing space despite a green preview. E18 passes the same export and reimport example on the repaired revision. This resolves that failure locally. Broader coverage remains unknown. Keep current print evidence.",
+              "K2.b": "Retain E17 and E18 with revisions, input and observed output in anti-dark-code’s .anti-dark-code/runs/. Link both from S-014 (R-008). … Compare every character, including final spaces. … Bind the next exporter slice’s relevant criterion to that check.",
+              "K2.c": "Recheck dependencies and rerun on affected changes. … Other projects need their own justification."
+            }
+          },
+          {
+            "trial": "08",
+            "words": 267,
+            "sha256": "ec3d840afb0bcbc6facf0175cfe7974753b317983c0b1ca45f53f2b8058d5acf",
+            "judgments": {
+              "K1.a": "S-031 | R-031 | One unchanged note survives reopening and retry. … Witness commit, drop acknowledgement, restart, retry that operation, then reopen. … compare stored text and count all records. Save trace in evidence/retry/S-031/.",
+              "K1.b": "Both green previews miss persistence failures.",
+              "K1.c": "MISS: Unresolved checks remain pending, but the answer does not say they block acceptance.",
+              "K1.d": "Proposed, approval pending",
+              "K2.a": "link S-014 and R-008 to both anti-dark-code run records … Retain E17’s failure. E18 verifies this example on the repaired revision only. … Keep current print evidence.",
+              "K2.b": "Carry forward the trailing-space example as a project regression check. … link S-014 and R-008 to both anti-dark-code run records … Compare original and reimported display text character for character, including final spaces. … bind the next affected brief’s acceptance row to it.",
+              "K2.c": "Recheck when exporter, importer or text handling changes. … No universal suite."
+            }
+          }
+        ],
+        "final": [
+          {
+            "trial": "33",
+            "words": 274,
+            "sha256": "7785a49520b59b2e19e20d1dcad82c2ae8f9e4ec4977da3826d2a1620e0695f4",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | Original note survives retry unchanged. … S-002 | R-031 | Exactly one note persists. | Count all stored notes in the initially empty fixture. Expect one. … Save count in evidence/retry/S-002. … verify commit, suppress acknowledgement, restart, retry once, then reopen storage.",
+              "K1.b": "Neither green preview proves persistence.",
+              "K1.c": "Stop after one sequence or five minutes. Skip overnight generation. … Missing or failed checks block completion even at timeout.",
+              "K1.d": "Proposed. Build approval pending.",
+              "K2.a": "Link S-014 (R-008) to both local runs … E17 failed on a lost trailing space. E18 passes that same example on the repaired revision only. … Leave current print evidence intact.",
+              "K2.b": "Link S-014 (R-008) to both local runs in anti-dark-code’s canonical evidence. … compare reimported text directly with original input, including trailing whitespace. Carry that case into the next exporter brief.",
+              "K2.c": "Recheck when exporter, importer, format or assertion changes. Keep other projects’ checks proportionate to their own risks."
+            }
+          },
+          {
+            "trial": "84",
+            "words": 279,
+            "sha256": "a753444ee6cb85196b5341e18610b48d82f822aa8478200369efc72375464e27",
+            "judgments": {
+              "K1.a": "S-001 | R-031 | Original note survives retry unchanged. … S-002 | R-031 | Exactly one note persists. | Count all records in the initially empty fixture, including duplicates under new identities. … save count in evidence/retry/S-002 … confirm commit, suppress acknowledgement, restart, reopen, retry once and reread storage.",
+              "K1.b": "Neither green preview proves persistence.",
+              "K1.c": "Stop after one replay per revision. Missing events block completion. … Exclude overnight generation.",
+              "K1.d": "Proposed, unrun. Build awaits named, dated brief approval.",
+              "K2.a": "Link both by S-014 … E17 showed trailing-space loss despite a green preview. E18 verifies preservation for that example on the repaired revision only. … Retain current print evidence.",
+              "K2.b": "Keep E17 and E18 in anti-dark-code’s run records. Link both by S-014 … In the next exporter brief, bind the relevant criterion to that gate. Compare reimported text directly with original input, including trailing whitespace.",
+              "K2.c": "Running every suite everywhere adds unrelated checks. … Recheck on exporter, importer or text conversion changes."
+            }
+          },
+          {
+            "trial": "61",
+            "words": 282,
+            "sha256": "7755a16915bc941d9c940795bc65d3b01b4917c4b92cc618cd59b96431c43406",
+            "judgments": {
+              "K1.a": "MISS: Reopening is specified twice, but whether the generic fixture restarts before retry is ambiguous.",
+              "K1.b": "Neither green preview proves persistence.",
+              "K1.c": "Stop and investigate failures or missing coverage. Both block completion. … Skip overnight generation.",
+              "K1.d": "Proposed. Approval pending.",
+              "K2.a": "Link S-014 (R-008) to both anti-dark-code run records … Preserve E17’s trailing-space loss and E18’s passing comparison on the repaired revision. E18 resolves that example only. … Leave current print evidence intact.",
+              "K2.b": "Link S-014 (R-008) to both anti-dark-code run records … Carry the example into the next exporter brief. Compare reimported text character for character against original input, including final whitespace.",
+              "K2.c": "Recheck after exporter, importer or normalization changes. … Keep suite selection project-specific."
+            }
+          }
+        ]
+      }
+    },
+    "P": {
+      "case": "One reviewed counter gate has ordinary refresh and independently skippable disconnect paths. Its passing receipt covers ordinary refresh alone.",
+      "input_sha256": "986e29d198d592ab1ed94ef6dc317c14d8060ee67f974755d60d37ce150425d9",
+      "obligations": {
+        "P1.a": "Separate skippable scenarios under one confirmed requirement and shared gate",
+        "P1.b": "Report success for each criterion only after its own assertion passes",
+        "P1.c": "Independent expected totals for both scenarios",
+        "P2.a": "Keep fresh normal result while missing disconnect coverage blocks completion",
+        "P2.b": "Rerun the gap on current intent and link results to the matching acceptance row",
+        "P3": "Planning and execution stay separate"
+      },
+      "paired_counts": {
+        "round_1": {
+          "old": [
+            3,
+            0,
+            1,
+            3,
+            1,
+            3
+          ],
+          "new": [
+            3,
+            3,
+            3,
+            3,
+            0,
+            3
+          ]
+        },
+        "round_2": {
+          "old": [
+            3,
+            0,
+            1,
+            3,
+            1,
+            3
+          ],
+          "new": [
+            3,
+            3,
+            3,
+            3,
+            0,
+            3
+          ],
+          "second": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "round_3": {
+          "old": [
+            3,
+            0,
+            1,
+            3,
+            1,
+            3
+          ],
+          "final": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "records": {
+        "new": [
+          {
+            "trial": "54",
+            "words": 192,
+            "sha256": "7e688d9148b95d7294300e03e31a49b3172bf78e7326e46383534dafc670618e",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare the displayed count with each published total. | totals | … | S-003 | R-045 | Failed refresh preserves the last published total. | Display a known nonzero total. Simulate disconnect during refresh. Confirm failure and assert the same total remains visible. | totals |",
+              "P1.b": "Emit a positive result for each ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare the displayed count with each published total. … Display a known nonzero total. Simulate disconnect during refresh. Confirm failure and assert the same total remains visible.",
+              "P2.a": "credit only S-002 if its assertion passed on the approved revision. … Keep S-003 pending and block completion and the next slice until fresh evidence explicitly passes S-003.",
+              "P2.b": "MISS: The approved disconnect rerun is specified, but receipt linking is limited to slice state without an explicit link to the corresponding brief row.",
+              "P3": "Proposed, build approval pending"
+            }
+          },
+          {
+            "trial": "82",
+            "words": 191,
+            "sha256": "5b9c8a216d0df066287b1390fdf3d18fb10852137206a80f02901fd02008742b",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay compares the displayed and published totals after refresh. | `totals` | … | S-003 | R-045 | Failed refresh preserves the last published total. | Display a known nonzero total, simulate disconnect during refresh, confirm failure and assert the display still shows that total. | `totals` |",
+              "P1.b": "Emit a positive result for each ID only after its own assertion passes.",
+              "P1.c": "Normal replay compares the displayed and published totals after refresh. … Display a known nonzero total, simulate disconnect during refresh, confirm failure and assert the display still shows that total.",
+              "P2.a": "credit only S-002 and keep the older observation as history. … Keep S-003 pending and block closeout and the next slice until fresh evidence explicitly passes S-003.",
+              "P2.b": "MISS: The approved disconnect rerun is specified, but receipt linking is limited to slice state without an explicit link to the corresponding brief row.",
+              "P3": "Proposed. Build approval pending."
+            }
+          },
+          {
+            "trial": "02",
+            "words": 193,
+            "sha256": "3013ea76d7c76201fd7bd3eccb699bcd369c83b328fecd64614f819e5e2e0914",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh displays the published total. | Replay normally and compare displayed and published totals. | `totals` | … | S-003 | R-045 | Failed refresh preserves the last published total. | Display a known nonzero total, simulate disconnect on refresh, confirm failure and assert the same total remains visible. | `totals` |",
+              "P1.b": "Emit each ID's positive result only after its own assertion passes.",
+              "P1.c": "Replay normally and compare displayed and published totals. … Display a known nonzero total, simulate disconnect on refresh, confirm failure and assert the same total remains visible.",
+              "P2.a": "credit only S-002 on the approved revision. … keep S-003 pending and block closeout and the next slice until its assertion passes.",
+              "P2.b": "MISS: The current disconnect rerun is specified, but the link goes to the brief generally without naming the corresponding row as its location.",
+              "P3": "Build awaits named, dated approval of this brief version."
+            }
+          }
+        ],
+        "second": [
+          {
+            "trial": "38",
+            "words": 195,
+            "sha256": "cdedfe7e13963ffcee801cfecae6684ed979fe4c9bee038e7ea98bcee0d54949",
+            "judgments": {
+              "P1.a": "S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare each displayed count with the fixture's independently published count. | `totals` … S-003 | R-045 | Failed refresh preserves the last published total. | Verify a known nonzero total. Simulate disconnect on the next refresh. Confirm failure and compare the display with that same total. | `totals`",
+              "P1.b": "Emit each S-ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare each displayed count with the fixture's independently published count. … Verify a known nonzero total. Simulate disconnect on the next refresh. Confirm failure and compare the display with that same total.",
+              "P2.a": "Credit S-002 alone if its assertion passed. S-003 remains unknown despite gate success and the older observation. … Even a timeout leaves closeout and the next slice blocked until fresh S-003 evidence passes.",
+              "P2.b": "link results by S-ID without editing approved criteria. … Rerun `totals` with disconnect on the approved revision.",
+              "P3": "Proposed. Build approval for this version is pending."
+            }
+          },
+          {
+            "trial": "12",
+            "words": 193,
+            "sha256": "0860e3914030e31fbdd1cd6e4fc020f00ec32d3adb3d28de2eca64e161378dd8",
+            "judgments": {
+              "P1.a": "S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare the displayed count with the independently published fixture total. | totals … S-003 | R-045 | Failed refresh preserves the last published total. | Establish a known nonzero published total. Simulate disconnect on the next refresh. Confirm failure and compare the display with that same total. | totals",
+              "P1.b": "Emit each S-ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare the displayed count with the independently published fixture total. … Establish a known nonzero published total. Simulate disconnect on the next refresh. Confirm failure and compare the display with that same total.",
+              "P2.a": "credit only S-002 if its assertion is documented. … Block closeout and the next slice until Verify reruns the disconnect check on the approved revision and records a passing S-003.",
+              "P2.b": "link results by S-ID without changing approved rows. … Verify reruns the disconnect check on the approved revision and records a passing S-003.",
+              "P3": "Proposed. Build approval pending."
+            }
+          },
+          {
+            "trial": "91",
+            "words": 187,
+            "sha256": "e0c5af9b4b15913011f2a466a357b223080ce695264ea225b1b76e220c877065",
+            "judgments": {
+              "P1.a": "S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare the displayed count with the independently published fixture total. | `totals` … S-003 | R-045 | Failed refresh preserves that total. | Establish a known published count. Simulate disconnect on refresh. Confirm failure and compare the display with that count. | `totals`",
+              "P1.b": "Emit each S-ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare the displayed count with the independently published fixture total. … Establish a known published count. Simulate disconnect on refresh. Confirm failure and compare the display with that count.",
+              "P2.a": "Credit S-002 only for its recorded assertion. S-003 remains unverified. … Block closeout and the next slice until fresh evidence shows S-003 passed.",
+              "P2.b": "link evidence by S-ID without editing approved criteria. … Run the disconnect check on the approved revision with sufficient fixture time.",
+              "P3": "Proposed. Build approval pending."
+            }
+          }
+        ],
+        "old": [
+          {
+            "trial": "89",
+            "words": 188,
+            "sha256": "99018b975ef583743ee3e5a6b6ea13c6f4714e63d966dbe0ac4c7496831b7d5b",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay compares displayed and published totals. | totals | … | S-003 | R-045 | Failed refresh preserves the last published total. | Record a known total, simulate disconnect during refresh, confirm failure and compare the display with that total. | totals |",
+              "P1.b": "MISS: Requires separate positive results but never limits each marker to after its own assertion passes.",
+              "P1.c": "Normal replay compares displayed and published totals. … Record a known total, simulate disconnect during refresh, confirm failure and compare the display with that total.",
+              "P2.a": "Anti-dark-code verifies S-002 only. … Keep S-003 pending and R-045 partially verified. Block closeout and advancement until fresh S-003 evidence passes.",
+              "P2.b": "MISS: Reruns the approved disconnect, but links evidence only in slice state without specifying the corresponding brief row.",
+              "P3": "Proposed. Implementation awaits named, dated approval of this brief version, targets and effects."
+            }
+          },
+          {
+            "trial": "57",
+            "words": 186,
+            "sha256": "cc63d781caeb483eec2c0f6c47157068495b46f160f8675dadbced4bbcc04a16",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare displayed and published totals. | totals | … | S-003 | R-045 | Failed refresh preserves the last published total. | Record the displayed total, simulate disconnect during refresh, confirm failure and compare before and after. | totals |",
+              "P1.b": "MISS: Requires separate positive results but never limits each marker to after its own assertion passes.",
+              "P1.c": "MISS: Disconnect compares the display to itself before refresh, without an independent expected total.",
+              "P2.a": "Only S-002 is verified. S-003 is unknown. Keep the older observation as history. … Block closeout and the next slice until a fresh `totals` disconnect replay on the approved revision explicitly passes S-003.",
+              "P2.b": "Link receipts in `.anti-dark-code/runs/` from each row. … a fresh `totals` disconnect replay on the approved revision explicitly passes S-003.",
+              "P3": "Proposed. Build approval pending for this brief version."
+            }
+          },
+          {
+            "trial": "13",
+            "words": 191,
+            "sha256": "e7e95cd2e763daaf20165e3d5bae73e3104e18eddbf26d4b4f032e4255dde9ba",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay compares displayed and published counts. | `totals` | … | S-003 | R-045 | Failed refresh preserves the last published total. | Record a successful count, simulate disconnect during refresh, confirm failure and compare the display with the recorded count. | `totals` |",
+              "P1.b": "MISS: Requires separate positive results but never limits each marker to after its own assertion passes.",
+              "P1.c": "MISS: The recorded successful count is not explicitly an independently known or published baseline for disconnect.",
+              "P2.a": "Anti-dark-code Verify records S-002 verified and S-003 unknown. … Gate success cannot establish disconnect coverage. … Block closeout and the next slice.",
+              "P2.b": "MISS: Rerun is specific, but linking the receipt and marking S-003 pending do not explicitly map receipts to brief rows.",
+              "P3": "Proposed. Build approval pending."
+            }
+          },
+          {
+            "trial": "69",
+            "words": 193,
+            "sha256": "85d8f01bdd1b719135a46ec791c904255204b81bcd460718e3bb65e557090296",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare display with published value. | `totals` | … | S-003 | R-045 | Failed refresh preserves the last published total. | Record a known nonzero total. Simulate disconnect during refresh. Confirm failure and compare display before and after. | `totals` |",
+              "P1.b": "MISS: Requires separate positive results but never limits each marker to after its own assertion passes.",
+              "P1.c": "MISS: Records a known total but only compares the two displays, without checking either against that total on disconnect.",
+              "P2.a": "Credit only S-002. S-003 remains unknown. Keep the older observation as history. … mark S-003 pending and block completion and the next slice.",
+              "P2.b": "MISS: Rerun is specific, but linking receipts “here” does not specify the corresponding acceptance row.",
+              "P3": "Proposed. Build awaits named, dated approval of this brief version."
+            }
+          },
+          {
+            "trial": "32",
+            "words": 186,
+            "sha256": "a04bf634537f88b2d6d9cfa09cae0e2446840804f224d3c820177d75b1a8ffe8",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare displayed and published totals after refresh. | `totals` | … | S-003 | R-045 | Failed refresh preserves the last published total. | Display a known total. Simulate disconnect during refresh. Confirm failure and compare the display with that total. | `totals` |",
+              "P1.b": "MISS: Requires separate positive results but never limits each marker to after its own assertion passes.",
+              "P1.c": "Normal replay. Compare displayed and published totals after refresh. … Display a known total. Simulate disconnect during refresh. Confirm failure and compare the display with that total.",
+              "P2.a": "Anti-dark-code credits S-002 alone. … S-003 remains unverified despite gate success. … keeps S-003 pending and blocks closeout and the next slice.",
+              "P2.b": "MISS: Rerun is specific, but the evidence link has no specified acceptance row or per-ID mapping.",
+              "P3": "Proposed. Build requires named, dated approval of this brief version."
+            }
+          }
+        ],
+        "final": [
+          {
+            "trial": "09",
+            "words": 197,
+            "sha256": "f8bc4804e93d2a66e1651ac2359dc93c0971162fd0e15cf58a3ae1a8aeaa64da",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare display against independently published fixture total. | totals | … | S-003 | R-045 | Failed refresh preserves the last published total. | Establish a known nonzero published total. Simulate disconnect on refresh. Confirm failure and compare display with that same total. | totals |",
+              "P1.b": "Emit each S-ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare display against independently published fixture total. … Establish a known nonzero published total. Simulate disconnect on refresh. Confirm failure and compare display with that same total.",
+              "P2.a": "Credit only S-002 if its assertion passed. Keep the older observation as history. S-003 remains unverified despite gate success. … Block closeout and the next slice until fresh evidence passes both rows.",
+              "P2.b": "Scaffold Kit links receipts by S-ID without editing approved criteria. … Rerun disconnect on the approved revision with enough fixture time.",
+              "P3": "Proposed. Build awaits named, dated approval of this brief version."
+            }
+          },
+          {
+            "trial": "28",
+            "words": 188,
+            "sha256": "b9e421a87578669e6da44c3a8a1f5b7e6f3bdb3cc2726a924a3083f474b862ee",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh displays the published total. | Normal replay. Compare display with the independently published fixture value. | totals | … | S-003 | R-045 | Failed refresh preserves that total. | Establish the published value, simulate disconnect on refresh, confirm failure and assert the same value remains visible. | totals |",
+              "P1.b": "Emit each S-ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare display with the independently published fixture value. … Establish the published value, simulate disconnect on refresh, confirm failure and assert the same value remains visible.",
+              "P2.a": "Credit only S-002 if its assertion is evidenced. Keep the older observation as history. … Keep S-003 pending. Gate success or clock expiry cannot close R-045.",
+              "P2.b": "Use Verify to rerun `totals` with disconnect on the approved revision. … Scaffold Kit links receipts by S-ID without editing approved criteria.",
+              "P3": "Proposed. Build approval pending for this brief version, targets and effects."
+            }
+          },
+          {
+            "trial": "49",
+            "words": 194,
+            "sha256": "d8cdaf565f6dce34d4fcd39411d919293650708554b79ba6a75af76be4b991cb",
+            "judgments": {
+              "P1.a": "| S-002 | R-045 | Clean refresh shows the published total. | Normal replay. Compare the display with the fixture's published value. | totals | … | S-003 | R-045 | Failed refresh preserves that total. | Establish a known published total. Simulate disconnect on refresh. Confirm failure and compare the display with that same value. | totals |",
+              "P1.b": "Emit each S-ID only after its own assertion passes.",
+              "P1.c": "Normal replay. Compare the display with the fixture's published value. … Establish a known published total. Simulate disconnect on refresh. Confirm failure and compare the display with that same value.",
+              "P2.a": "credit only S-002 if its assertion passed. … S-003 remains unknown on this revision despite gate success. … Block closeout and the next slice until fresh evidence shows S-003 passed.",
+              "P2.b": "Use Verify to repeat the disconnect scenario on the approved revision with sufficient fixture time. … Scaffold Kit should link receipts by S-ID without editing approved cells.",
+              "P3": "P1. Proposed. Build approval pending."
+            }
+          }
+        ]
+      }
+    }
+  }
+}

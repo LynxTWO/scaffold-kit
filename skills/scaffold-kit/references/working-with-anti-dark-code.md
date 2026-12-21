@@ -40,6 +40,8 @@ Risk flags map to consequence classes when a guarantee is assessed: payments to 
 
 Each Slice Brief acceptance row names confirmed R-IDs and a reliable check: a catalog capability ID, exact calibrated gate, CI check, or `manual: <steps and result location>` when proportionate. Reference this binding from EDD section 11 rather than copying it. When available, use ADC's Verify card for gate review and execution; otherwise use reviewed repository tests or recorded manual checks. These document links do not configure ADC routing automatically; machine obligations still require reviewed gate records. Selected or skipped is never passed.
 
+For consequential checks, derive expected results independently from the requirement. Tell the verifier to report success for each S-ID only after its own assertion passes, even on a shared gate. Link each result back to its specific acceptance row by S-ID without rewriting the checked cells. Name the change that would require a fresh check. Missing required scenarios block completion even when the time budget expires.
+
 ## Proportionality
 
 Verification effort is bounded by the consequence of the requirement it proves. A harness, campaign, observer or custody layer is a build item: it needs its own requirement identifier in EDD section 4 and a consequence, or it is out of scope for the slice. When anti-dark-code is installed, its need trace, consequence class and reframe trigger apply to that decision; the kit does not restate them. A campaign whose ledger stays at zero is a reframe, not a next milestone.
