@@ -121,6 +121,113 @@ class KitAuditTests(unittest.TestCase):
             root = write_docs(Path(tmp) / "docs", **(ready_docs() if files is None else files))
             return kit_audit.audit(root, ready=True)
 
+    def test_optional_gate_check_detects_the_structural_audits_blind_spot(self):
+        files = ready_docs()
+        files["SLICE-001-demo.md"] = CLEAN_SLICE.replace(
+            "manual: record stdout in the slice evidence", "gate: reading-list")
+        self.assertEqual(self.run_ready(files), [])
+        reviewed = {"id": "reading-list", "enabled": True, "review_status": "approved"}
+        for gates, expected in (
+            ([], "missing"),
+            ([reviewed, reviewed], "ambiguous"),
+            ([dict(reviewed, enabled=False)], "disabled"),
+            ([dict(reviewed, review_status="pending")], "not approved"),
+            ([reviewed], None),
+        ):
+            actual = kit_audit.verify_local_gate_refs(files, {"schema_version": 1, "gates": gates})
+            if expected:
+                self.assertEqual(len(actual), 1)
+                self.assertIn(expected, actual[0]["message"])
+                self.assertIn("S-001", actual[0]["message"])
+            else:
+                self.assertEqual(actual, [])
+
+    def test_acceptance_requires_current_attributed_positive_run_evidence(self):
+        docs = ready_docs()
+        docs["SLICE-001-demo.md"] = CLEAN_SLICE.replace(
+            "manual: record stdout in the slice evidence", "gate: reading-list")
+        gate = {"id": "reading-list", "enabled": True, "review_status": "approved",
+                "acceptance_evidence": True}
+        config = {"schema_version": 1, "gates": [gate]}
+        revision, environment, repo = "a" * 40, "sha256:" + "b" * 20, "adc-repo-" + "c" * 32
+        check = lambda record, files=docs: kit_audit.check_adc_run(
+            files, config, record, revision, environment, repo)[0]
+        execution = {"schema_version": 1, "run_id": "20261220T204604772254Z-d2dcefb2d6",
+                     "verified_receipt_run_id": "route", "repository_id": repo,
+                     "source_identity": {"git_commit": revision, "worktree_clean": True},
+                     "outcomes": {"reading-list": "pass"}, "stale": [],
+                     "environment_identities": [{"gate_id": "reading-list", "fingerprint": environment}]}
+        identity = {key: gate.get(key) for key in kit_audit.ADC_GATE_DEFINITION_FIELDS}
+        identity["acceptance_evidence"] = True
+        execution["gate_definitions"] = {"reading-list": kit_audit.json_fingerprint(identity)}
+        criterion = check(execution)["criterion_sha256"]
+        execution["acceptance_attestations"] = {
+            "reading-list": [{"criterion_sha256": criterion, "passed_checks": 1}]}
+        self.assertEqual(check(execution)["status"], "supported")
+        for changes, status in (
+            ({"run_id": "route"}, "not an execution record"),
+            ({"repository_id": "another-project"}, "repository not verified"),
+            ({"source_identity": {"worktree_clean": False}}, "source changed or is not attributable"),
+            ({"stale": [{"gate_id": "reading-list"}]}, "stale during execution"),
+            ({"outcomes": {}}, "gate did not pass"),
+            ({"outcomes": {"reading-list": "fail"}}, "gate did not pass"),
+            ({"gate_definitions": {}}, "gate definition changed or was not recorded"),
+            ({"environment_identities": []}, "run environment not verified"),
+            ({"acceptance_attestations": {"reading-list": [
+                {"criterion_sha256": criterion, "passed_checks": 0}]}},
+             "current criterion coverage not verified"),
+        ):
+            self.assertEqual(check(dict(execution, **changes))["status"], status)
+        changed = dict(docs)
+        changed["SLICE-001-demo.md"] = docs["SLICE-001-demo.md"].replace(
+            "result is printed", "result is stored")
+        self.assertEqual(check(execution, changed)["status"], "current criterion coverage not verified")
+        changed = dict(docs)
+        changed["ENGINEERING.md"] = docs["ENGINEERING.md"].replace("Result is visible", "Result persists")
+        self.assertEqual(check(execution, changed)["status"], "current criterion coverage not verified")
+        changed["ENGINEERING.md"] = docs["ENGINEERING.md"].replace("R-001", "R-999")
+        self.assertEqual(check(execution, changed)["status"], "intent is not structurally ready")
+        changed["ENGINEERING.md"] = docs["ENGINEERING.md"].replace(
+            "### 4.2 Assumed requirements", "| R-001 | Duplicate requirement | Other |\n\n### 4.2 Assumed requirements")
+        self.assertEqual(check(execution, changed)["status"], "intent is not structurally ready")
+
+    def test_explicit_manual_result_stays_separate_from_execution(self):
+        docs = ready_docs()
+        _, digest = next(kit_audit.acceptance_bindings(docs))
+        commit, repo = "a" * 40, "adc-repo-" + "b" * 32
+        record = {"schema_version": 1, "source_commit": commit, "repository_id": repo,
+                  "results": [{"criterion": "S-001", "criterion_sha256": digest, "outcome": "pass",
+                               "steps": "Enter a valid input", "observed": "Result printed",
+                               "recorded_by": "Fixture observer", "result_location": "local note"}]}
+        self.assertEqual(kit_audit.check_manual_records(docs, record, commit, repo)[0]["status"],
+                         "manual result recorded")
+        self.assertNotEqual(kit_audit.check_manual_records(
+            docs, record, "b" * 40, repo)[0]["status"], "manual result recorded")
+        self.assertNotEqual(kit_audit.check_manual_records(
+            docs, dict(record, results=[]), commit, repo)[0]["status"], "manual result recorded")
+
+
+    def test_evidence_mode_records_uncovered_rows_explicitly(self):
+        docs = ready_docs()
+        docs["SLICE-001-demo.md"] = CLEAN_SLICE.replace(
+            "## 9.", "| S-002 | R-001 | Result remains visible | Check result | gate: local |\n\n## 9.")
+        rows = kit_audit.unverified_criteria(docs, [{"criterion": "S-001", "status": "manual result recorded"}])
+        self.assertEqual([r["criterion"] for r in rows], ["S-002"])
+        self.assertEqual(rows[0]["status"], "no verified result in the selected records")
+
+    def test_optional_gate_input_is_bounded_and_rejects_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            config = root / "gates.json"
+            config.write_text('{"schema_version": 1, "gates": []}', encoding="utf-8")
+            self.assertEqual(kit_audit.read_gate_record(config)["gates"], [])
+            for path in (root / ".." / root.name / "gates.json", root):
+                with self.assertRaises(ValueError):
+                    kit_audit.read_gate_record(path)
+            config.write_bytes(b"x" * 1_048_577)
+            with self.assertRaises(ValueError):
+                kit_audit.read_gate_record(config)
+
     def test_empty_and_unselected_directories_fail(self):
         for files in ({}, {"README.md": "Notes"}):
             with self.subTest(files=files):
