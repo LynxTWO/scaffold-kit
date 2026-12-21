@@ -52,8 +52,15 @@ Run the complete disposable example from a Scaffold checkout with a reviewed
 ADC checkout: `python3.12 -B design/paired-acceptance-demo.py /path/to/adc`.
 It uses one local synthetic Git repository, confirms its single fictional
 gate only, and leaves the receipts in the temporary location it prints. The
-test reports dry-run/no receipt, supported, stale, failure, supported again,
-and confirms that recording the review does not alter the original summaries.
+demo derives both expected fingerprints before running ADC, from the
+reviewed gate and the intended subprocess environments. It differs only in
+the inherited time zone, keeping the source and gate definition unchanged.
+A/A and B/B support the criterion; expected A against the passing B receipt
+is rejected specifically because the run environment is not verified. The
+demo also checks dry run (no receipt), stale evidence, failure, and recovery,
+and verifies that recording the review does not alter the original summaries.
+The gate fingerprint describes the selected environment variables, not the
+entire host or the authenticity of evidence.
 
 In either evidence mode, every active acceptance row without a matching result
 is reported as unverified. A manual record does not close a different local
