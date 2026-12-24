@@ -551,11 +551,46 @@ def _criterion_passed(markers, digest: str) -> bool:
     return type(count) is int and 1 <= count <= 999_999
 
 
+def _adc_gate_ids(run: dict) -> tuple[set[str], set[str] | None]:
+    """Check optional summary fields without assuming every planned gate ran."""
+    def valid_id(value):
+        return isinstance(value, str) and bool(value) and value == value.strip()
+
+    failures = run.get("failures", [])
+    if not isinstance(failures, list) or any(
+            not isinstance(f, dict) or not valid_id(f.get("gate_id")) for f in failures):
+        raise ValueError("invalid ADC failure list or missing gate ID")
+    failed_gates = {f["gate_id"] for f in failures}
+    planned_ids = None
+    if "planned_gate_ids" in run:
+        ids = run["planned_gate_ids"]
+        if not isinstance(ids, list) or not all(map(valid_id, ids)):
+            raise ValueError("invalid ADC planned gate IDs")
+        planned_ids = set(ids)
+        if len(planned_ids) != len(ids):
+            raise ValueError("duplicate ADC planned gate IDs")
+
+    outcomes = run.get("outcomes")
+    outcomes = outcomes if isinstance(outcomes, dict) else {}
+    if not all(map(valid_id, outcomes)):
+        raise ValueError("invalid ADC outcome gate ID")
+    for key, expected in (("failed", len(failures)), ("passed", sum(v == "pass" for v in outcomes.values()))):
+        if key in run and (type(run[key]) is not int or run[key] != expected):
+            raise ValueError(f"inconsistent ADC {key} count")
+    if "planned" in run:
+        count = run["planned"]
+        if (type(count) is not int or count < len(failed_gates.union(outcomes))
+                or (planned_ids is not None and count != len(planned_ids))):
+            raise ValueError("inconsistent ADC planned count")
+    return failed_gates, planned_ids
+
+
 def check_adc_run(docs: dict[str, str], config: dict, run: dict,
                   source_commit: str, environment: str, repository_id: str) -> list[dict]:
     """Read-only interpretation of an explicitly selected run and current source."""
     if not isinstance(run, dict) or run.get("schema_version") != 1:
         raise ValueError("unsupported ADC run summary")
+    failed_gates, planned_ids = _adc_gate_ids(run)
     out = []
     structurally_ready = not check_readiness(docs)
     for cells, digest in acceptance_bindings(docs):
@@ -594,6 +629,10 @@ def check_adc_run(docs: dict[str, str], config: dict, run: dict,
             status, action = "stale during execution", "Run again on a stable source"
         elif not isinstance(outcomes, dict) or outcomes.get(gate_id) != "pass":
             status, action = "gate did not pass", "Run or repair the reviewed gate"
+        elif gate_id in failed_gates:
+            status, action = "conflicting gate results", "Resolve the conflicting pass and failure for this gate"
+        elif planned_ids is not None and gate_id not in planned_ids:
+            status, action = "gate was not planned", "Select a run that includes the reviewed gate"
         elif gate.get("acceptance_evidence") is not True or not isinstance(definitions, dict) or definitions.get(gate_id) != expected_gate:
             status, action = "gate definition changed or was not recorded", "Run the reviewed current gate"
         elif fingerprints != [environment]:
@@ -679,7 +718,14 @@ def read_gate_record(path: Path) -> dict:
         content = stream.read(1_048_577)
     if len(content) > 1_048_576:
         raise ValueError("gate record exceeds 1 MiB")
-    return json.loads(content.decode("utf-8"))
+
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate JSON field in evidence record")
+        return fields
+
+    return json.loads(content.decode("utf-8"), object_pairs_hook=unique_fields)
 
 
 def main(argv=None) -> int:

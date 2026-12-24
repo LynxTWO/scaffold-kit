@@ -196,6 +196,59 @@ class KitAuditTests(unittest.TestCase):
             "### 4.2 Assumed requirements", "| R-001 | Duplicate requirement | Other |\n\n### 4.2 Assumed requirements")
         self.assertEqual(check(execution, changed)["status"], "intent is not structurally ready")
 
+    def test_adc_pass_cannot_override_a_failure_for_the_same_gate(self):
+        _, execution, check = self.adc_run_fixture()
+        other = {"gate_id": "other", "exit_code": 1}
+        failed = {"gate_id": "reading-list", "exit_code": 1}
+        for failures in ([], [other]):
+            self.assertEqual(check(dict(execution, failures=failures))["status"], "supported")
+        for failures in ([failed], [other, failed], [failed, other]):
+            with self.subTest(failures=failures):
+                self.assertEqual(check(dict(execution, failures=failures))["status"],
+                                 "conflicting gate results")
+
+    def test_adc_rejects_unattributable_failure_entries(self):
+        _, execution, check = self.adc_run_fixture()
+        for failures in (None, {}, [None], [{}], [{"gate_id": ""}], [{"gate_id": " reading-list "}]):
+            with self.subTest(failures=failures), self.assertRaises(ValueError):
+                check(dict(execution, failures=failures))
+        with self.assertRaises(ValueError):
+            check(dict(execution, outcomes={"reading-list": "pass", "reading-list ": "fail"}))
+
+    def test_adc_checks_supplied_totals_without_requiring_all_planned_gates_to_run(self):
+        _, execution, check = self.adc_run_fixture()
+        # Older evidence may omit the optional fields. ADC stops on a failure
+        # unless told to keep going, so a later planned gate can lack an outcome.
+        self.assertEqual(check(execution)["status"], "supported")
+        stopped = dict(execution, planned=3, planned_gate_ids=["reading-list", "other", "later"],
+                       passed=1, failed=1, failures=[{"gate_id": "other", "config_error": "bad argv"}],
+                       outcomes={"reading-list": "pass", "other": "config-error"})
+        self.assertEqual(check(stopped)["status"], "supported")
+        for changes in ({"failed": 1}, {"failed": 1, "failures": []}, {"failed": False},
+                        {"passed": 0}, {"passed": True}, {"planned": 0}, {"planned": 1.0},
+                        {"planned": 2, "planned_gate_ids": ["reading-list"]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                check(dict(execution, **changes))
+
+    def test_adc_pass_requires_one_planned_id_when_plan_is_supplied(self):
+        _, execution, check = self.adc_run_fixture()
+        self.assertEqual(check(dict(execution, planned_gate_ids=["reading-list"]))["status"], "supported")
+        for ids in (None, "reading-list", [False], [" reading-list"], ["reading-list", "reading-list"]):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                check(dict(execution, planned_gate_ids=ids))
+        for ids in ([], ["other"]):
+            with self.subTest(ids=ids):
+                self.assertEqual(check(dict(execution, planned_gate_ids=ids))["status"], "gate was not planned")
+
+    def test_evidence_reader_rejects_duplicate_json_fields_before_scoring(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp).resolve() / "summary.json"
+            for first, last in (("fail", "pass"), ("pass", "fail")):
+                path.write_text('{"outcomes":{"reading-list":"%s","reading-list":"%s"}}'
+                                % (first, last), encoding="utf-8")
+                with self.subTest(first=first), self.assertRaisesRegex(ValueError, "duplicate"):
+                    kit_audit.read_gate_record(path)
+
     def test_adc_requires_one_marker_per_criterion_with_a_bounded_count(self):
         _, execution, check = self.adc_run_fixture()
         markers = execution["acceptance_attestations"]["reading-list"]
